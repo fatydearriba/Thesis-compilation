@@ -1,0 +1,197 @@
+% frontmatter.tex -- First pages of thesis
+% Based on latex-thesis-template/auxiliary_texfiles/frontmatter.tex
+
+%%%%%%%%%%%%% FIRST PAGES WITH THESIS TITLE ETC %%%%%%%%%%%%%%%%%%%%%%%%
+\frontmatter % roman numbers
+
+% Page one: Title only
+\thispagestyle{empty}
+\begin{center}
+\vspace*{5cm}
+{\Large \myMainTitle}
+\end{center}
+
+% Page two: empty
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page three: title page with defence details (spikningsblad)
+\cleardoublepage
+\thispagestyle{empty}
+~
+\vfill
+\begin{center}
+
+{\HUGE \myMainTitle}
+\\[2mm]
+{\huge \mySubTitle}
+
+\vfill
+{by \myName}
+
+\vfill
+\includegraphics[width=0.25\textwidth]{LundUniversity_C2line_BLACK.pdf}
+
+\vspace{10mm}
+{\large \myDegree}\\
+{\large Thesis advisors: \myAdvisors}\\
+{\large Faculty opponent: \myOpponent}\\
+\vspace{1cm}
+{\footnotesize
+\myDefenceAnnouncement
+}
+\\
+\end{center}
+\vfill
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page four: data sheet
+\newpage \thispagestyle{empty}
+\input{auxiliary_texfiles/datasheet}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page five: clean title page (defence text in white)
+\cleardoublepage
+\thispagestyle{empty}
+~
+\vfill
+\begin{center}
+{\HUGE \myMainTitle}
+\\[2mm]
+{\huge \mySubTitle}
+
+\vfill
+{by \myName}
+
+\vfill
+\includegraphics[width=0.25\textwidth]{LundUniversity_C2line_BLACK.pdf}
+
+\color{white}{
+\vspace{10mm}
+{\large \myDegree}\\
+{\large Thesis advisors: \myAdvisors}\\
+{\large Faculty opponent: \myOpponent}\\
+\vspace{1cm}
+{\footnotesize
+\myDefenceAnnouncement
+}
+}
+\\
+\end{center}
+\vfill
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page six: Copyright, ISBN, cover descriptions
+\newpage
+\thispagestyle{empty}
+\vspace{-15mm}
+% Department series description. Replace with your department's text.  % PLACEHOLDER
+% Example (EKH): "Lund Studies in Economic History is a series of..."
+A doctoral thesis at a university in Sweden takes either the form of a single,
+cohesive research study (monograph) or a summary of research papers
+(compilation thesis), which the doctoral student has written alone or together
+with one or several other author(s).
+
+In the latter case the thesis consists of two parts. An introductory text puts
+the research work into context and summarizes the main points of the papers.
+Then, the research publications themselves are reproduced, together
+with a description of the individual contributions of the authors. The
+research papers may either have been already published or are manuscripts at
+various stages (in press, submitted, or in draft).
+
+\vfill
+{\small
+\myCoverFront\\
+\\
+\myCoverBack\\
+\\
+\myFundingInformation
+
+\vspace{5mm}
+\copyright\, \myName~\myYear\\
+\\
+\myFaculty, {\myDepartment}
+\\
+\\
+\ISBN: \myISBNprint~(print)\\
+\ISBN: \myISBNpdf~(pdf)\\
+\mySeries\\
+\\
+Printed in Sweden by Media-Tryck, Lund~University, Lund~\myYear
+
+\includegraphics[width=0.5\textwidth]{ENG-Miljologotyper-sid-2-BLACK.pdf}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dedication / quote page
+\newpage
+\thispagestyle{empty}
+~
+\vspace{140pt}
+\begin{flushright}
+\textit{Dedicated to my family}  % PLACEHOLDER
+% If your dedication is in another language, wrap it:
+% \selectlanguage{ngerman}
+% \textit{Your dedication here}
+% \selectlanguage{english}
+\end{flushright}
+
+\cleardoublepage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Table of contents
+\setcounter{page}{1}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% List of publications
+\newpage
+\sect{List of publications\label{sec:paperlist}}
+This thesis is based on the following publications, referred to by their Roman numerals:
+\vspace{2mm}
+
+{
+\floatsetup[table]{font={normalsize},position=top}
+\begin{tabularx}{\textwidth}{rX}
+\normalsize
+\I   & {\bfseries \PaperItitle}\\[2mm]
+     & \PaperIauthor\\
+     & \PaperIref\\[6mm]
+% Add more papers following the same pattern:
+% \II  & {\bfseries \PaperIItitle}\\[2mm]
+%      & \PaperIIauthor\\
+%      & \PaperIIref\\[6mm]
+\end{tabularx}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Acknowledgements
+\newpage
+\sect{Acknowledgements}
+
+Write your acknowledgements here. Thank your advisors, committee,
+collaborators, department colleagues, friends, and family.  % PLACEHOLDER
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Popular summaries
+\newpage
+\sect{Popular summary in English}
+
+Write your popular summary in English here.  % PLACEHOLDER
+
+\newpage
+\selectlanguage{swedish}
+\sect{Popul\"arvetenskaplig sammanfattning p\aa{} svenska}
+
+Skriv din popul\"arvetenskapliga sammanfattning h\"ar.  % PLACEHOLDER
+
+% Need more languages? Add them to \usepackage[...]{babel} in preamble.tex
+% and add a new section here. Example:
+% \newpage
+% \selectlanguage{ngerman}
+% \sect{Popul\"arwissenschaftliche Zusammenfassung auf Deutsch}
+% Your German summary here.
+
+\selectlanguage{english}

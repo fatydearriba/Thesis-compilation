@@ -1,0 +1,670 @@
+% preamble.tex — Merged from LU-applied/_titlepage.tex (primary style)
+% and latex-thesis-template/auxiliary_texfiles/preamble.tex (structural elements)
+%
+% Compile with: xelatex or lualatex
+%
+%%% NOTE: This preamble includes commands for Quarto/pandoc-rendered .tex files.
+%%% If your papers are pure LaTeX, some commands (e.g., \tightlist, pandoc-specific
+%%% \providecommand blocks) may be unnecessary but should be harmless.
+%%% Remove them only if they cause conflicts.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Print/screen toggle
+% \ifprintversion must be defined in thesis.tex before \input{preamble.tex}
+% Default: screen version (colored links, equal margins)
+% Override with \printversiontrue before \input{preamble.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dates
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[en-GB]{datetime2}
+\DTMlangsetup[en-GB]{ord=omit}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page geometry — G5 format (169 x 239 mm)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ifprintversion
+  % Print: binding offset (wider inner margin)
+  \usepackage[paperwidth=169mm,paperheight=239mm,
+              inner=2.3cm, outer=1.7cm, top=1.8cm, bottom=2.0cm,
+              ignorehead]{geometry}
+\else
+  % Screen: equal margins for on-screen reading
+  \usepackage[paperwidth=169mm,paperheight=239mm,
+              total={12.5cm,19.6cm}, top=1.8cm,
+              ignorehead, centering]{geometry}
+\fi
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Math
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Utility commands
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Non-breakable hyphen
+\newcommand\nobrkhyph{\mbox{-}}
+
+% Small caps serif font, for Paper numbers, ISBN, etc
+\newcommand{\I}{\textrm{\scshape i}\xspace}
+\newcommand{\II}{\textrm{\scshape ii}\xspace}
+\newcommand{\III}{\textrm{\scshape iii}\xspace}
+\newcommand{\IV}{\textrm{\scshape iv}\xspace}
+\newcommand{\V}{\textrm{\scshape v}\xspace}
+\newcommand{\VI}{\textrm{\scshape vi}\xspace}
+\newcommand{\VII}{\textrm{\scshape vii}\xspace}
+\newcommand{\VIII}{\textrm{\scshape viii}\xspace}
+\newcommand{\IX}{\textrm{\scshape ix}\xspace}
+\newcommand{\X}{\textrm{\scshape x}\xspace}
+\newcommand{\ISBN}{\textrm{\scshape isbn}\xspace}
+\newcommand{\ISSN}{\textrm{\scshape issn}\xspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TOC spacing (from university template)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tocloft}
+\setlength{\cftbeforepartskip}{5.0mm}
+\setlength{\cftbeforechapskip}{2.0mm}
+\setlength{\cftbeforesecskip}{0.0mm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page counting (from university template, for datasheet)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pageslts}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Fonts
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{iftex}
+
+\ifPDFTeX
+  \usepackage[sb]{ebgaramond}
+  \usepackage[defaultsans,scale=0.75]{opensans}
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{sfmath}
+\else % luatex or xetex
+  \usepackage[math-style=ISO, bold-style=ISO]{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+  \ifLuaTeX
+    \usepackage{lualatex-math}
+  \fi
+
+  \setmainfont{Adobe Garamond Pro}[
+    Mapping=tex-text,
+    Numbers={OldStyle,Proportional},
+    BoldFont={Adobe Garamond Pro Semibold}
+  ]
+
+  \renewcommand\liningnums{\addfontfeature{Numbers={Lining, Monospaced}}}
+  \AtBeginEnvironment{tabular}{\addfontfeatures{Numbers={Monospaced,Lining}}}
+  \AtBeginEnvironment{tabularx}{\addfontfeatures{Numbers={Monospaced,Lining}}}
+  \AtBeginEnvironment{tabular*}{\addfontfeatures{Numbers={Monospaced,Lining}}}
+
+  \setsansfont{Frutiger LT Std 55 Roman}[
+    BoldFont={Frutiger LT Std 65 Bold},
+    ItalicFont={Frutiger LT Std 56 Italic}
+  ]
+
+  \setmonofont{BlexMono Nerd Font Mono}[
+    Scale=MatchLowercase
+  ]
+
+  % Garamond Math is an eyesore
+\setmathfont{XITS Math}
+
+\setmathfont{XITS Math Bold}[
+  range=bfup/{greek,Greek},
+  Scale=MatchUppercase
+]
+\setmathfont{XITS Math Bold}[
+  range=bfit/{greek,Greek},
+  Scale=MatchUppercase
+]
+  % mathspec workaround for active quote characters
+  \usepackage{etoolbox}
+  \makeatletter
+  \begingroup\lccode`~=`"
+  \lowercase{\endgroup
+    \everymath{\let~\eu@active@quote}
+    \everydisplay{\let~\eu@active@quote}
+  }
+  \makeatother
+\fi
+
+% Greek text support
+\ifPDFTeX
+  \usepackage{textgreek}
+\fi
+% Additional font sizes
+\usepackage{moresize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Captions and floats — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subcaption}
+\DeclareCaptionFont{ssmall}{\small}
+\DeclareCaptionFont{tiny}{\tiny}
+\captionsetup{margin=0em, font={ssmall,sf}, labelfont={bf},
+              format=hang, singlelinecheck=false,
+              labelsep=quad, skip=0pt}
+
+\usepackage{floatrow}
+\DeclareFloatFont{tiny}{\tiny}
+\DeclareFloatFont{ssmall}{\small}
+\floatsetup[table]{font={footnotesize}, position=top}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tables
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{dcolumn}
+\usepackage{threeparttable}
+\usepackage{adjustbox}
+% Max height for landscape tables: \textwidth (= portrait page height in landscape)
+% minus space for the caption, \abovecaptionskip, and bottom spacing that sit
+% outside the adjustbox.  4\baselineskip is conservative; tweak if needed.
+\newlength{\landscapetableheight}
+\setlength{\landscapetableheight}{\dimexpr\textwidth-2.5\baselineskip\relax}
+\usepackage{multirow}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% URLs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{url}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section numbering — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setcounter{secnumdepth}{3}
+% Remove chapter prefix from section numbers (chapters use \chapter*,
+% so the chapter counter stays at 0 and sections would show as 0.1, 0.2, …)
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Empty double pages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{emptypage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Text macros
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xspace}
+\usepackage{blindtext}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Input path — lets \input{...} resolve from upstream project directories
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% BEGIN USER INPUT PATHS — safe to edit %%%
+\makeatletter
+\def\input@path{
+  {example/}
+  % Add upstream paper directories here so \input{results/...} resolves.
+  % Example: {../../my_paper/}
+}
+\makeatother
+%%% END USER INPUT PATHS %%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Graphics
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pgf}
+\usepackage{graphicx}
+%%% BEGIN FIGURE PATHS — safe to edit %%%
+% NOTE: Use consistent casing. On case-sensitive filesystems (Linux, CI),
+% {Figures/} and {figures/} are different directories.
+\graphicspath{
+  {logos/}
+  {figures/}
+  {example/figures/}
+  % Per-paper figure paths. Recommended: use symlinks in figures/.
+  % Example: ln -s ../../my_paper/results/figures figures/paper1
+  %          then add {figures/paper1/} here.
+}
+%%% END FIGURE PATHS %%%
+\usepackage{epstopdf}
+\usepackage{svg}
+
+% Constrain images to text area, but only inside figure environments.
+% A global \setkeys{Gin}{width=...} would leak into adjustbox and
+% crush tables to zero width, so we scope it to figures instead.
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\AtBeginEnvironment{figure}{\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}}
+\makeatletter
+\def\fps@figure{htp}
+\def\fps@table{hbp}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Math symbols
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsfonts,mathrsfs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PDF inclusion (for paper PDFs as fallback)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pdfpages}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Languages — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[swedish,english]{babel}
+\usepackage[style=american]{csquotes}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Paragraph spacing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\parindent 0in
+\parskip 3mm
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\raggedbottom
+
+% Float placement — from _titlepage.tex (more permissive)
+\renewcommand{\textfraction}{0}
+\renewcommand{\topfraction}{1.0}
+\renewcommand{\bottomfraction}{1.0}
+\renewcommand{\floatpagefraction}{1.0}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Unnumbered chapter/section commands with TOC entries
+% (from university template, extended in _titlepage.tex)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand\chap[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}
+  \markboth{#1}{#1}
+}
+\newcommand\sect[1]{%
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}
+  \markright{#1}
+}
+\newcommand\subsect[1]{%
+  \subsection*{#1}%
+  \addcontentsline{toc}{subsection}{#1}
+}
+\newcommand\subsubsect[1]{%
+  \subsubsection*{#1}%
+  \addcontentsline{toc}{subsubsection}{#1}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Headers and footers — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\fancyheadoffset{0cm}
+\pagestyle{fancy}
+\fancyhead[L]{}
+\fancyhead[R]{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% thesisbox environment (from university template)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\newtcolorbox{thesisbox}[2][]{
+  oversize=-2.5cm,
+  enhanced,
+  attach boxed title to top left={yshift=-2ex,xshift=6ex},
+  before skip=1em,
+  after skip=1em,
+  colframe=black,
+  colback=white,
+  fonttitle=\bfseries,
+  colbacktitle=white,
+  coltitle=black,
+  boxed title style={
+    boxrule=0pt,
+    colframe=white,
+  },
+  title=#2,
+  #1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Miscellaneous packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pdflscape}
+\usepackage{calc}
+
+% Longtable fix
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+
+% Footnotes in longtable
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+
+\usepackage{appendix}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Typography — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{parskip}
+\usepackage[letterspace=-20]{microtype}
+
+\usepackage{setspace}
+\AtBeginEnvironment{tabular}{\small\setstretch{1.25}}
+\AtBeginEnvironment{tabularx}{\small\setstretch{1.25}}
+\AtBeginEnvironment{tabular*}{\small\setstretch{1.25}}
+\AtBeginEnvironment{figure}{\small\setstretch{1.25}}
+\AtBeginEnvironment{tablenotes}{\vspace{0.5em}\setstretch{1.1}}
+
+% Hyphenation and spacing penalties — from _titlepage.tex
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\clubpenalty=10000
+\widowpenalties=4 10000 10000 150 0
+\hbadness=10000
+
+\setlength{\textfloatsep}{2.5em plus 1em minus 0.5em}
+\setlength{\intextsep}{2.5em plus 1em minus 0.5em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colors — full LU palette from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[dvipsnames]{xcolor}
+
+\definecolor{LU-primary}{cmyk}{0.09,0.57,1,0.41}
+\definecolor{LU-secondary}{cmyk}{1,0.85,0.05,0.22}
+\definecolor{LU-flower}{cmyk}{0,0.15,0.05,0}
+\definecolor{LU-sky}{cmyk}{0.24,0.03,0.07,0.02}
+\definecolor{LU-copper}{cmyk}{0.29,0.02,0.24,0.03}
+\definecolor{LU-plaster}{cmyk}{0.03,0.04,0.14,0.08}
+\definecolor{LU-stone}{cmyk}{0.09,0.11,0.13,0.2}
+\definecolor{LU-dark}{cmyk}{0,0,0.15,0.85}
+
+\definecolor{LU-flower50}{HTML}{fdeeef}
+\definecolor{LU-sky50}{HTML}{dcebf0}
+\definecolor{LU-copper50}{HTML}{d9ebdb}
+\definecolor{LU-plaster50}{HTML}{f0eee5}
+\definecolor{LU-stone50}{HTML}{dedbd9}
+\definecolor{LU-dark50}{HTML}{a6a5a1}
+\definecolor{LU-flower25}{HTML}{fef8f9}
+\definecolor{LU-sky25}{HTML}{f1f7f9}
+\definecolor{LU-copper25}{HTML}{f0f7f1}
+\definecolor{LU-plaster25}{HTML}{f9f8f5}
+\definecolor{LU-stone25}{HTML}{f2f1f0}
+\definecolor{LU-dark25}{HTML}{dbdbda}
+\definecolor{LU-flower150}{HTML}{DBADB1}
+\definecolor{LU-sky150}{HTML}{A4C4CF}
+\definecolor{LU-copper150}{HTML}{99BEA7}
+\definecolor{LU-plaster150}{HTML}{CBC5A9}
+\definecolor{LU-stone150}{HTML}{B4A89A}
+\definecolor{LU-dark150}{HTML}{3b3b35}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title formatting — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[nobottomtitles]{titlesec}
+\usepackage{ragged2e}
+
+% Ragged-right section headings to avoid gaps in long titles
+\titleformat{\section}{\Large\bfseries\RaggedRight}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\RaggedRight}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\RaggedRight}{\thesubsubsection}{1em}{}
+
+% Float foot captions
+\captionsetup[floatfoot]{margin={0em, 0em, 0em, 2em},
+              footfont={footnotesize,sf,color=LU-dark},
+              justification=RaggedRight, skip=0pt, parskip=3pt}
+\renewcommand\floatfootskip{4pt}
+\newenvironment{floatnote}{\begin{raggedright}\sffamily\footnotesize\color{LU-dark}}{\end{raggedright}}
+
+\subcaptionsetup{font+={color=LU-dark}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Footnotes — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[bottom, multiple]{footmisc}
+\makeatletter
+\renewcommand{\@makefnmark}{%
+  \hbox{\@textsuperscript{\normalfont\liningnums{\@thefnmark}}}%
+}
+\renewcommand{\@makefntext}[1]{%
+  \setlength{\parindent}{0pt}%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{1.5em}%
+    \setlength{\leftmargin}{\labelwidth}%
+    \setlength{\labelsep}{3pt}%
+    \setlength{\itemsep}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{2pt}%
+    \footnotesize\setstretch{1.1}%
+  }%
+  \item[\@makefnmark\hfil]#1%
+  \end{list}%
+}
+\makeatother
+\setlength{\skip\footins}{5mm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography — biblatex from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[style=authoryear,
+            citestyle=authoryear-comp,
+            date=year,
+            natbib=true,
+            maxcitenames=2,
+            mincitenames=1,
+            maxbibnames=99,
+            doi=true,
+            isbn=false,
+            eprint=false]{biblatex}
+\DeclareDelimFormat{nameyeardelim}{\space}
+
+%%% BEGIN USER BIB — safe to edit %%%
+% Bib files can be symlinks to upstream projects or copies in this directory.
+% The example ships with example/example.bib for the demo build.
+\addbibresource{example/example.bib}
+%%% END USER BIB %%%
+
+% Show DOI, hide URL when DOI exists
+\DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
+
+% For articles/books: hide URL and urldate (DOI suffices)
+\DeclareFieldFormat[article,inbook,incollection,inproceedings,book,thesis]{url}{}
+\DeclareFieldFormat[article,inbook,incollection,inproceedings,book,thesis]{urldate}{}
+
+% For online/misc/dataset: keep URL and urldate
+
+% Ragged-right bibliography entries to avoid unsightly gaps in short lines
+\AtBeginBibliography{\RaggedRight}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Hyperref — from _titlepage.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{bookmark}
+\usepackage{hyperref}
+\ifprintversion
+  \hypersetup{
+    breaklinks = true,
+    hidelinks,
+    pdftitle = {\myMainTitle},
+    pdfauthor = {\myName}
+  }
+\else
+  \hypersetup{
+    breaklinks = true,
+    colorlinks = true,
+    linkcolor = black,
+    citecolor = LU-dark,
+    urlcolor = LU-primary,
+    filecolor = LU-primary,
+    pdftitle = {\myMainTitle},
+    pdfauthor = {\myName}
+  }
+\fi
+\urlstyle{same}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Additional packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{anyfontsize}
+\usepackage[all]{nowidow}
+\usepackage{changepage}
+
+% Quote styling — from _titlepage.tex
+\AtBeginEnvironment{quote}{\par\small\setstretch{1.1}\color{LU-dark}}
+
+% Abstract environment for use in extracted paper bodies
+% (book class doesn't define abstract; we provide a simple one)
+\newenvironment{abstract}{%
+  \small\setstretch{1.1}%
+  \noindent\textbf{Abstract}\par\medskip\noindent\ignorespaces
+}{\par\bigskip}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Quarto/Pandoc compatibility commands
+% (needed for bodies extracted from Quarto-rendered .tex files)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% citeproc inline citations (Quarto uses these instead of biblatex)
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+\let\@cite@ofmt\@firstofone
+\def\@biblabel#1{}
+\def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+
+% CSLReferences environment (citeproc bibliography)
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2]{%
+  \begin{list}{}{%
+    \setlength{\itemindent}{0pt}
+    \setlength{\leftmargin}{0pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\leftmargin}{\cslhangindent}
+    \setlength{\itemindent}{-1\cslhangindent}
+  }%
+  \setlength{\parskip}{0pt}%
+}{\end{list}}
+
+% pandocbounded for Quarto image scaling
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+\makeatother
+
+% Stata esttab significance stars (stripped from paper preambles by extract_body.sh)
+\providecommand{\sym}[1]{\ifmmode^{#1}\else\(^{#1}\)\fi}
+
+% hypertarget (Quarto cross-references)
+\providecommand{\hypertarget}[2]{#2}
+
+% Quarto cross-reference stubs
+\providecommand{\quartoapptblref}[1]{Table~\ref{#1}}
+\providecommand{\quartofigref}[1]{Figure~\ref{#1}}
+\providecommand{\quartotblref}[1]{Table~\ref{#1}}
+\providecommand{\quartosecref}[1]{Section~\ref{#1}}
+
+% Quarto appendix table/figure environment stubs
+\newenvironment{apptbl}{\begin{table}}{\end{table}}
+\newenvironment{appfig}{\begin{figure}}{\end{figure}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \setchapterprefix — reset counters and give hyperref unique anchors
+% Prevents duplicate PDF anchors (e.g., @subsection.0.3.1) when section
+% counters reset across chapters/papers that use \chapter*
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\setchapterprefix}[1]{%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \setcounter{table}{0}%
+  \setcounter{figure}{0}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theHsection}{#1.\arabic{section}}%
+  \renewcommand{\theHsubsection}{#1.\arabic{section}.\arabic{subsection}}%
+  \renewcommand{\theHsubsubsection}{#1.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}%
+  \renewcommand{\theHtable}{#1.\arabic{table}}%
+  \renewcommand{\theHfigure}{#1.\arabic{figure}}%
+  \renewcommand{\theHequation}{#1.\arabic{equation}}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \papertitle command — renders paper title and authors at start of body
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\papertitle}[3]{%
+  % #1 = Numeral (e.g. \I), #2 = Title, #3 = Authors
+  \phantomsection
+  \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}%
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchapfont}{\protect\normalfont}}%
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappagefont}{\protect\normalfont}}%
+  \addcontentsline{toc}{chapter}{Paper~#1: #2}%
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchapfont}{\protect\bfseries}}%
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappagefont}{\protect\bfseries}}%
+  {\Large\bfseries\RaggedRight #2\par}%
+  \vspace{0.5em}%
+  {\normalsize #3\par}%
+  \vspace{1.5em}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \paperseparator command — separator page for each paper
+% Matches the university template style (black margin ribbon, recto start)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{papercounter}
+\newlength{\ribbonoffset}
+
+\newcommand{\paperseparator}[3]{%
+  % #1 = numeral, #2 = title, #3 = authors
+  \stepcounter{papercounter}%
+  \cleardoublepage
+  \thispagestyle{empty}%
+  \markboth{Paper~#1}{#2}%
+  \ribbonoffset=14mm%
+  \multiply\ribbonoffset by \value{papercounter}%
+  \advance\ribbonoffset by 2cm%
+  \advance\ribbonoffset by -14mm%
+  \vspace*{\ribbonoffset}%
+  \begin{minipage}{8cm}%
+  \end{minipage}%
+  \hfill{%
+  \fontsize{20}{30}\selectfont {Paper~#1}}\marginpar{\rule[-4mm]{50mm}{14mm}}%
+  \vfill
+  \noindent{\normalsize #3\par}%
+  \vspace{0.4em}%
+  \noindent{\large #2\par}%
+  \vspace{2cm}%
+  \cleardoublepage
+}

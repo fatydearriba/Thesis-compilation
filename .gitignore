@@ -1,0 +1,32 @@
+# Build artifacts (cleaned automatically unless DEBUG_TEX=1)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.xdv
+.build.log
+
+# Generated chapter bodies
+chapters/*_body.tex
+
+# Fonts (not shipped — see fonts/README.md)
+fonts/*.otf
+fonts/*.ttf
+fonts/*.woff
+
+# OS
+.DS_Store
+
+# Editor
+*.swp
+*~
+.vscode/
+
+# Setup config (generated during agent interview)
+_setup-config.yml

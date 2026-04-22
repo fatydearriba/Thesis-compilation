@@ -1,0 +1,94 @@
+% thesis.tex — Master file for PhD thesis
+% Compile with: latexmk -xelatex thesis.tex
+%
+\documentclass[11pt]{book}
+
+% Print/screen toggle
+% For print: pass -pretex='\def\printversion{}' -usepretex to latexmk
+\newif\ifprintversion
+\ifdefined\printversion
+  \printversiontrue
+\else
+  \printversionfalse
+\fi
+
+% Fallback for \lastbodypage before first aux pass
+\providecommand{\lastbodypage}{??}
+
+% Thesis metadata (must come before preamble for \myName, \myMainTitle in hyperref)
+\input{frontmatter-commands.tex}
+
+% Preamble: packages, fonts, layout, commands
+\input{preamble.tex}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Front matter (title pages, data sheet, dedication, TOC,
+%               list of publications, acknowledgements, summaries)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{frontmatter.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part I: Kappa (introductory summary chapter)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mainmatter
+\pagestyle{fancy}
+\setcounter{table}{0}
+\setcounter{page}{1}
+
+\chap{\myTitle}
+\setchapterprefix{kappa}
+
+\begin{refsection}
+\input{example/kappa_body.tex}  % Replace with chapters/kappa_body.tex after setup
+\end{refsection}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Part II: Papers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chap{Papers}
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}%
+\sect{Author contributions}
+
+%%% BEGIN AUTHOR CONTRIBUTIONS — safe to edit %%%
+\subsect{Paper~\I: \PaperItitle}
+Sole author.  % PLACEHOLDER — describe contributions using CRediT taxonomy
+% Add more papers following the same pattern:
+% \subsect{Paper~\II: \PaperIItitle}
+% Describe contributions here.
+%%% END AUTHOR CONTRIBUTIONS %%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% BEGIN PAPERS — safe to edit %%%
+% Add or remove paper blocks here. Copy the pattern for each additional paper.
+\paperseparator{\I}{\PaperItitle}{\PaperIauthor}
+\setchapterprefix{p1}
+\begin{refsection}
+\papertitle{\I}{\PaperItitle}{\PaperIauthor}
+\input{chapters/paper1_body.tex}
+\end{refsection}
+% Add more papers following the same pattern:
+% \paperseparator{\II}{\PaperIItitle}{\PaperIIauthor}
+% \setchapterprefix{p2}
+% \begin{refsection}
+% \papertitle{\II}{\PaperIItitle}{\PaperIIauthor}
+% \input{chapters/paper2_body.tex}
+% \end{refsection}
+%%% END PAPERS %%%
+
+\clearpage
+\ifodd\value{page}%           % page counter is odd = last content page was even
+\else                          % page counter is even = last content page was odd — pad
+  \thispagestyle{empty}\null\clearpage
+\fi
+% page counter is now odd; the last body page (even) is page - 1
+% Write to aux so \myPages (on the datasheet, earlier) resolves on next run
+\makeatletter
+\write\@auxout{\string\gdef\string\lastbodypage{\the\numexpr\value{page}-1\relax}}
+\makeatother
+\cleardoublepage              % dissertation list starts on odd (recto) page
+\pagestyle{empty}             % no page numbers on dissertation list
+\input{ekh-dissertation_list.tex}
+
+\end{document}

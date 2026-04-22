@@ -1,0 +1,126 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{pdflscape}
+\usepackage{adjustbox}
+\usepackage[style=authoryear,natbib=true]{biblatex}
+\addbibresource{example.bib}
+
+\title{The Economics of Renewable Energy in Northern Europe}
+\author{Alice Smith \and Bob Jones}
+\date{2024}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper examines the economic dimensions of renewable energy transitions
+in Northern Europe. Using a combination of input--output analysis and network
+modelling, we identify key structural dependencies in the energy system.
+Our findings suggest that targeted investment in wind and biomass can
+yield substantial macroeconomic benefits while reducing carbon emissions.
+
+\textbf{Keywords:} renewable energy, economic impact, Northern Europe, sustainability
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The transition to renewable energy has become a central policy objective across
+Northern Europe \citep{smith2020}. Early work by \citet{leopold1949} highlighted the
+interconnection between natural systems and human economies, a perspective that
+remains relevant today. Recent studies have explored innovation networks in the
+energy sector \citep{doe2018} and material flows in related industries
+\citep{chen2022}.
+
+This paper contributes to the literature by integrating economic modelling with
+network analysis to assess the impact of renewable energy investments. We focus
+on three countries---Sweden, Denmark, and Finland---over the period 2010--2022.
+Section~\ref{sec:methods} describes our data and methodology,
+Section~\ref{sec:results} presents results, and Section~\ref{sec:conclusions}
+offers conclusions.
+
+\section{Methods}
+\label{sec:methods}
+
+Our analytical framework builds on the sustainability transitions literature
+\citep{taylor2015}. We combine input--output tables with network centrality
+measures to identify sectors with the highest potential for green growth.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{example-figure}
+  \caption{Conceptual framework for renewable energy impact assessment.}
+  \label{fig:framework}
+\end{figure}
+
+Figure~\ref{fig:framework} illustrates our conceptual model. The framework
+links investment flows to sectoral output and employment effects through
+a set of multiplier equations.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:summary} summarises the main findings across the three countries.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of renewable energy impacts by country, 2010--2022.}
+  \label{tab:summary}
+  \begin{tabular}{lccc}
+    \toprule
+    Indicator       & Sweden & Denmark & Finland \\
+    \midrule
+    GDP impact (\%) & 1.8    & 2.3     & 1.5     \\
+    Employment (thousands) & 45 & 38  & 29      \\
+    CO\textsubscript{2} reduction (\%) & 12 & 18 & 9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The results indicate that Denmark experienced the largest relative GDP effect,
+consistent with its early investment in offshore wind \citep{smith2020}.
+
+\begin{landscape}
+\begin{table}[htbp]
+  \centering
+  \caption{Detailed sectoral multipliers for renewable energy investment.}
+  \label{tab:multipliers}
+  \begin{adjustbox}{max width=\linewidth}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Sector & Direct & Indirect & Induced & Total & Employment & CO\textsubscript{2} \\
+    \midrule
+    Wind energy    & 1.00 & 0.45 & 0.32 & 1.77 & 12.3 & $-$8.5 \\
+    Solar PV       & 1.00 & 0.38 & 0.28 & 1.66 & 9.7  & $-$6.2 \\
+    Biomass        & 1.00 & 0.52 & 0.35 & 1.87 & 15.1 & $-$4.8 \\
+    Hydropower     & 1.00 & 0.30 & 0.25 & 1.55 & 7.2  & $-$3.1 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+\end{landscape}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Our analysis demonstrates that renewable energy investment generates positive
+economic multiplier effects across Northern European economies. Biomass and
+wind energy show the strongest employment multipliers, while wind and solar
+deliver the largest carbon reductions per unit of investment. These findings
+support the case for continued policy emphasis on diversified renewable
+portfolios \citep{taylor2015, chen2022}.
+
+\section*{Appendix}
+\label{sec:appendix}
+
+Additional robustness checks and sensitivity analyses are available upon request.
+The input--output coefficients were obtained from Eurostat and national
+statistical agencies, following the methodology of \citet{doe2018}.
+
+\section*{References}
+\printbibliography
+
+\end{document}
